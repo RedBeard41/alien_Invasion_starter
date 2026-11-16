@@ -10,7 +10,6 @@ class Arsenal:
     def __init__(self, game: "AlienInvasion"):
         self.game = game
         self.settings = game.settings
-        
         self.arsenal = pygame.sprite.Group()
 
     def update_arsenal(self):
@@ -27,8 +26,17 @@ class Arsenal:
             bullet.draw_bullet()
 
     def fire_bullet(self):
-        if len(self.arsenal) < self.settings.bullet_amount:
-            new_bullet = Bullet(self.game)
-            self.arsenal.add(new_bullet)
-            return True
+
+        if len(self.arsenal) + 2 <= self.settings.bullet_amount:
+            left_bullet = Bullet(self.game)
+            right_bullet = Bullet(self.game)
+
+            offset = left_bullet.rect.width // 2 + 4
+
+            left_bullet.rect.centerx = self.game.ship.rect.centerx - offset
+            right_bullet.rect.centerx = self.game.ship.rect.centerx + offset
+
+            self.arsenal.add(left_bullet, right_bullet)
+        return True
+
         return False

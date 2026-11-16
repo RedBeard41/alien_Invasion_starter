@@ -47,8 +47,7 @@ class Ship:
         self.screen.blit(self.image, self.rect)
 
     def fire_bullet(self):
-        self.arsenal.fire_bullet()
-        self.game.laser_sound.play()
+        return self.arsenal.fire_bullet()
 
     def check_collision(self, other_group):
         if pygame.sprite.spritecollideany(self, other_group):

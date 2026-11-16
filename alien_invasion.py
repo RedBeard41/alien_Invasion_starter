@@ -3,11 +3,6 @@ import pygame
 from settings import Settings
 from ship import Ship
 from arsenal import Arsenal
-from alien import Alien
-from fleet import AlienFleet
-from game_stats import GameStats
-from button import Button
-from hud import HUD
 
 class AlienInvasion:
 
@@ -15,7 +10,7 @@ class AlienInvasion:
         pygame.init()
         self.settings = Settings()
         self.settings.initialize_dynamic_settings()
-        self.game_stats = GameStats(self)
+        
         self.screen = pygame.display.set_mode(
             (self.settings.screen_width, self.settings.screen_height)
             )
@@ -27,7 +22,7 @@ class AlienInvasion:
             self.bg_image, (self.settings.screen_width, self.settings.screen_height)
             )
 
-        self.HUD = HUD(self)
+        
 
         self.running = True
 
@@ -51,19 +46,12 @@ class AlienInvasion:
         
 
         self.ship = Ship(self, Arsenal(self))
-        self.fleet = AlienFleet(self)
-        self.fleet.create_fleet()
-
-        self.play_button = Button(self, "Play")
-        self.game_active = False
+    
 
     def run_game(self)->None:
         while self.running:
             self._check_events()
-            if self.game_active:
-                self.ship.update()
-                self.fleet.update_fleet()
-                self.check_collisions()
+            self.ship.update()
             self._update_screen()
             self.clock.tick(self.settings.fps)
 
@@ -125,11 +113,6 @@ class AlienInvasion:
     def _update_screen(self):
         self.screen.blit(self.bg_image, (0, 0))
         self.ship.draw()
-        self.fleet.draw()
-        self.HUD.draw()
-        if not self.game_active:
-            self.play_button.draw()
-            pygame.mouse.set_visible(True)
         pygame.display.flip()
 
     def _check_events(self):
@@ -138,12 +121,11 @@ class AlienInvasion:
                 self.running = False
                 pygame.quit()
                 sys.exit()
-            elif event.type == pygame.KEYDOWN and self.game_active:
+            elif event.type == pygame.KEYDOWN:
                 self._check_keydown_events(event)
             elif event.type == pygame.KEYUP:
                 self._check_keyup_events(event)
-            elif event.type == pygame.MOUSEBUTTONDOWN:
-                self._check_button_clicked()
+            
 
     def _check_button_clicked(self):
         mouse_pos = pygame.mouse.get_pos()
