@@ -18,6 +18,7 @@ from game_stats import GameStats
 from button import Button
 from scoreboard import Scoreboard
 from pathlib import Path
+from explosion import Explosion
 
 class AlienInvasion:
     """Overall class to manage game assets and behavior"""
@@ -54,6 +55,9 @@ class AlienInvasion:
         # Initialize the custom alien fleet.
         self.aliens = pygame.sprite.Group()
         self._create_fleet()
+        
+        # Store active explosion animations.
+        self.explosions = pygame.sprite.Group()
 
         # Milestone 1 runs immediately without a Play button.
         self.game_active = True
@@ -69,6 +73,7 @@ class AlienInvasion:
                 self.ship.update()
                 self._update_bullets()
                 self._update_aliens()
+                self.explosions.update()
 
             self._update_screen()
             self.clock.tick(60)
@@ -84,10 +89,16 @@ class AlienInvasion:
         self._check_bullet_alien_collisions()
 
     def _check_bullet_alien_collisions(self):
-        """Remove bullets and aliens when they collide."""
+        """Remove hit aliens and create explosion animations."""
         collisions = pygame.sprite.groupcollide(
             self.bullets, self.aliens, True, True
         )
+
+        if collisions:
+            for aliens in collisions.values():
+                for alien in aliens:
+                    explosion = Explosion(alien.rect.center)
+                    self.explosions.add(explosion)
 
         if not self.aliens:
             self.bullets.empty()
@@ -236,6 +247,7 @@ class AlienInvasion:
         self.ship.blitme()
         # Draw the custom alien fleet.
         self.aliens.draw(self.screen)
+        self.explosions.draw(self.screen)
         # if not self.game_active:
         #     self.play_button.draw_button()
        
