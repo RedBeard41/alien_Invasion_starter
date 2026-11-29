@@ -1,3 +1,9 @@
+"""Program Name: Neon Defender Tutorial Game Statistics
+Author: Xavier Chitison
+Purpose: Provide dormant tutorial scoring, save data, and game state.
+Starter Code Links: https://github.com/XavierChitison/alien_Invasion_starter
+Date Updated: 2026-11-29
+"""
 from enum import Enum, auto
 import json
 from pathlib import Path
@@ -5,15 +11,17 @@ import warnings
 
 
 class GameState(Enum):
+    """List the tutorial game states."""
     WAITING = auto()
     PLAYING = auto()
     GAME_OVER = auto()
 
 
 class GameStats:
-    # Track the current game's lives, score, level, and active status.
+    """Track tutorial state, lives, scores, levels, and records."""
 
     def __init__(self, ship_limit, high_score_file=None):
+        """Load the saved record and initialize the tutorial state."""
         self.ship_limit = ship_limit
         self.high_score_file = (Path(high_score_file) if high_score_file is not None
                                 else Path(__file__).resolve().parent / 'high_score.json')
@@ -41,34 +49,41 @@ class GameStats:
             warnings.warn(f'Could not save high score: {error}', RuntimeWarning)
 
     def update_high_score(self):
+        """Save the current score if it exceeds the record."""
         if self.score > self.high_score:
             self.high_score = self.score
             self.save_high_score()
 
     @property
     def game_active(self):
+        """Return whether the tutorial game is in progress."""
         return self.state == GameState.PLAYING
 
     @property
     def waiting_to_start(self):
+        """Return whether the tutorial game is waiting for Play."""
         return self.state == GameState.WAITING
 
     def reset_stats(self):
+        """Reset the counters and enter the playing state."""
         self.lives_remaining = self.ship_limit
         self.score = 0
         self.level = 1
         self.state = GameState.PLAYING
 
     def add_score(self, points):
+        """Award points and check the record while playing."""
         if self.game_active:
             self.score += points
             self.update_high_score()
 
     def advance_level(self):
+        """Advance the tutorial level while playing."""
         if self.game_active:
             self.level += 1
 
     def lose_life(self):
+        """Deduct a life and end the tutorial game at zero."""
         if not self.game_active:
             return
         if self.lives_remaining > 0:

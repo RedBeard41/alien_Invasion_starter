@@ -32,6 +32,7 @@ class Settings:
             root / "Assets" / "images" / f"neon_alien_{index}.png"
             for index in (1, 2)
         )
+        self.explosion_sound = root / "Assets" / "sound" / "neon_explosion.wav"
         self.alien_width = 44
         self.alien_height = 38
         self.alien_frame_ticks = 12
@@ -42,14 +43,14 @@ class Settings:
         self.speedup_scale = 1.1
 
     def initialize_dynamic_settings(self):
-        """Reset movement speeds for later milestones."""
+        """Restore starting movement speeds and fleet direction."""
         self.ship_speed = 5.0
         self.bullet_speed = 7.0
         self.fleet_speed = 1.0
         self.fleet_direction = 1
 
     def increase_difficulty(self):
-        """Increase movement speed for later milestones."""
+        """Increase movement speeds after clearing a wave."""
         self.ship_speed *= self.speedup_scale
         self.bullet_speed *= self.speedup_scale
         self.fleet_speed *= self.speedup_scale

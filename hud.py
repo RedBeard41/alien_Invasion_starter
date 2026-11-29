@@ -1,10 +1,17 @@
+"""Program Name: Neon Defender Tutorial HUD
+Author: Xavier Chitison
+Purpose: Provide the dormant tutorial scoreboard and lives display.
+Starter Code Links: https://github.com/XavierChitison/alien_Invasion_starter
+Date Updated: 2026-11-29
+"""
 import pygame
 
 
 class HUD:
-    # Display live game statistics, including the record loaded by GameStats.
+    """Display tutorial scores, level, and remaining lives."""
 
     def __init__(self, game):
+        """Prepare the tutorial fonts and ship icon."""
         self.screen = game.screen
         self.stats = game.stats
         self.settings = game.settings
@@ -13,6 +20,7 @@ class HUD:
         self.ship_icon = pygame.transform.smoothscale(game.ship.image, (36, 36))
 
     def draw(self):
+        """Render the current statistics and remaining life icons."""
         width = self.screen.get_width()
         height = self.settings.hud_height
         pygame.draw.rect(self.screen, (12, 20, 35), (0, 0, width, height))

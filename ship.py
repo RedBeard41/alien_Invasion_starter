@@ -2,7 +2,7 @@
 Author: Xavier Chitison
 Purpose: Draw and move the original neon ship.
 Starter Code Links: https://github.com/XavierChitison/alien_Invasion_starter
-Date Updated: 2026-11-13
+Date Updated: 2026-11-29
 """
 import pygame
 
@@ -48,5 +48,5 @@ class Ship(pygame.sprite.Sprite):
         return self.arsenal.fire_bullet()
 
     def check_collisions(self, other_group):
-        """Reserve collision support for Milestone 2."""
+        """Return whether an alien overlaps the ship."""
         return pygame.sprite.spritecollideany(self, other_group) is not None

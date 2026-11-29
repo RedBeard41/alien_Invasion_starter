@@ -1,6 +1,6 @@
 """Program Name: Neon Defender - Alien Invasion (Track 2, Milestone 2)
 Author: Xavier Chitison
-Purpose: Run the neon ship and animated alien fleet demo.
+Purpose: Run the neon fleet demo with arcade collisions and custom audio.
 Starter Code Links: https://github.com/XavierChitison/alien_Invasion_starter
 Date Updated: 2026-11-29
 """
@@ -30,12 +30,17 @@ class AlienInvasion:
         self.arsenal = ShipArsenal(self)
         self.ship = Ship(self, self.arsenal)
         self.fleet = AlienFleet(self)
+        self.lives_remaining = self.settings.ship_lives
         self.laser_sound = None
+        self.explosion_sound = None
         try:
             if not pygame.mixer.get_init():
                 pygame.mixer.init()
             self.laser_sound = pygame.mixer.Sound(str(self.settings.laser_sound))
             self.laser_sound.set_volume(0.4)
+            self.explosion_sound = pygame.mixer.Sound(str(self.settings.explosion_sound))
+            self.explosion_sound.set_volume(0.55)
+            pygame.mixer.set_num_channels(32)
         except pygame.error:
             print("Audio unavailable; visual demo will continue.")
 
@@ -43,12 +48,49 @@ class AlienInvasion:
         """Advance the ship, lasers, and fleet until the player exits."""
         while self.running:
             self._check_events()
-            self.ship.update()
-            self.arsenal.update_arsenal()
-            self.fleet.update_fleet()
+            if self.running and self.lives_remaining:
+                self.ship.update()
+                self.arsenal.update_arsenal()
+                self.fleet.update_fleet()
+                self._check_collisions()
             self._updated_screen()
             self.clock.tick(self.settings.FPS)
         pygame.quit()
+
+    def _start_game(self):
+        """Restore three lives, initial speeds, and the opening wedge."""
+        self.lives_remaining = self.settings.ship_lives
+        self.settings.initialize_dynamic_settings()
+        self._reset_wave()
+
+    def _reset_wave(self):
+        """Clear lasers, rebuild the fleet, and center the ship after a loss."""
+        self.arsenal.arsenal.empty()
+        self.fleet.create_fleet()
+        self.ship._center_ship()
+        self.ship.moving_left = False
+        self.ship.moving_right = False
+
+    def _check_collisions(self):
+        """Play explosions, handle lost lives, and advance cleared waves."""
+        destroyed = self.fleet.check_collisions(self.arsenal.arsenal)
+        if self.explosion_sound:
+            # The collision result has one key per alien even if several lasers hit it.
+            for _ in destroyed:
+                self.explosion_sound.play()
+
+        if self.ship.check_collisions(self.fleet.aliens) or self.fleet.reached_bottom():
+            self.lives_remaining -= 1
+            if self.lives_remaining:
+                self._reset_wave()
+            else:
+                self.arsenal.arsenal.empty()
+                self.ship.moving_left = False
+                self.ship.moving_right = False
+        elif not self.fleet.aliens:
+            self.settings.increase_difficulty()
+            self.arsenal.arsenal.empty()
+            self.fleet.create_fleet()
 
     def _updated_screen(self):
         """Draw the neon backdrop, ship, fleet, and lasers."""
@@ -69,7 +111,14 @@ class AlienInvasion:
                 self._check_keyup_events(event)
 
     def _check_keydown_events(self, event):
-        """Start moving or fire a custom laser on key press."""
+        """Handle movement, firing, quitting, and restarting after a loss."""
+        if event.key in (pygame.K_q, pygame.K_ESCAPE):
+            self.running = False
+            return
+        if not self.lives_remaining:
+            if event.key == pygame.K_r:
+                self._start_game()
+            return
         if event.key in (pygame.K_RIGHT, pygame.K_d):
             self.ship.moving_right = True
         elif event.key in (pygame.K_LEFT, pygame.K_a):
@@ -77,8 +126,6 @@ class AlienInvasion:
         elif event.key == pygame.K_SPACE:
             if self.ship.fire() and self.laser_sound:
                 self.laser_sound.play()
-        elif event.key in (pygame.K_q, pygame.K_ESCAPE):
-            self.running = False
 
     def _check_keyup_events(self, event):
         """Stop ship movement when a directional key is released."""
