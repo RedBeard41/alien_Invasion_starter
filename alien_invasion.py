@@ -43,6 +43,10 @@ class AlienInvasion:
         laser_sound_path = Path(__file__).resolve().parent / "Assets" / "sound" / "laser.mp3"
         self.laser_sound = pygame.mixer.Sound(str(laser_sound_path))
         self.laser_sound.set_volume(0.3)
+        # Load the custom explosion sound.
+        explosion_sound_path = Path(__file__).resolve().parent / "Assets" / "sound" / "explosion.mp3"
+        self.explosion_sound = pygame.mixer.Sound(str(explosion_sound_path))
+        self.explosion_sound.set_volume(0.3)
 
         # Milestone 1: Disable tutorial scoring and enemy features.
         # These will be restored in later milestones.
@@ -99,6 +103,7 @@ class AlienInvasion:
                 for alien in aliens:
                     explosion = Explosion(alien.rect.center)
                     self.explosions.add(explosion)
+                    self.explosion_sound.play()
 
         if not self.aliens:
             self.bullets.empty()
