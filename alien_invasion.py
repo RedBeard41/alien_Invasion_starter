@@ -10,6 +10,7 @@ from asset_generator import generate_assets
 from ship import Ship
 from arsenal import ShipArsenal
 from alien_fleet import AlienFleet
+from explosion import Explosion
 
 
 class AlienInvasion:
@@ -30,6 +31,7 @@ class AlienInvasion:
         self.arsenal = ShipArsenal(self)
         self.ship = Ship(self, self.arsenal)
         self.fleet = AlienFleet(self)
+        self.explosions = []
         self.lives_remaining = self.settings.ship_lives
         self.laser_sound = None
         self.explosion_sound = None
@@ -72,11 +74,11 @@ class AlienInvasion:
         self.ship.moving_right = False
 
     def _check_collisions(self):
-        """Play explosions, handle lost lives, and advance cleared waves."""
+        """Trigger hit effects, handle lost lives, and advance cleared waves."""
         destroyed = self.fleet.check_collisions(self.arsenal.arsenal)
-        if self.explosion_sound:
-            # The collision result has one key per alien even if several lasers hit it.
-            for _ in destroyed:
+        for center in destroyed:
+            self.explosions.append(Explosion(center))
+            if self.explosion_sound:
                 self.explosion_sound.play()
 
         if self.ship.check_collisions(self.fleet.aliens) or self.fleet.reached_bottom():
@@ -93,9 +95,13 @@ class AlienInvasion:
             self.fleet.create_fleet()
 
     def _updated_screen(self):
-        """Draw the neon backdrop, ship, fleet, and lasers."""
+        """Draw the scene with explosions behind the active alien sprites."""
         self.screen.blit(self.bg, (0, 0))
         self.ship.draw()
+        now = pygame.time.get_ticks()
+        self.explosions = [burst for burst in self.explosions if not burst.expired(now)]
+        for burst in self.explosions:
+            burst.draw(self.screen, now)
         self.fleet.draw()
         self.arsenal.draw()
         pygame.display.flip()

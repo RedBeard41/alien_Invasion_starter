@@ -58,8 +58,13 @@ class AlienFleet:
         self.aliens.draw(self.screen)
 
     def check_collisions(self, projectiles):
-        """Remove colliding aliens and projectiles, keyed by each destroyed alien."""
-        return pygame.sprite.groupcollide(self.aliens, projectiles, True, True)
+        """Remove colliding sprites and return each destroyed alien's center."""
+        hits = pygame.sprite.groupcollide(self.aliens, projectiles, False, True)
+        # Save the centers before removing the sprites so effects can outlive the wave.
+        centers = [alien.rect.center for alien in hits]
+        for alien in hits:
+            alien.kill()
+        return centers
 
     def reached_bottom(self):
         """Return whether any surviving alien has reached the lower edge."""
