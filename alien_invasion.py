@@ -1,22 +1,22 @@
-"""Program Name: Neon Defender - Alien Invasion (Track 2, Milestone 1)
+"""Program Name: Neon Defender - Alien Invasion (Track 2, Milestone 2)
 Author: Xavier Chitison
-Purpose: Run the customized ship, background, laser and laser audio demo.
+Purpose: Run the neon ship and animated alien fleet demo.
 Starter Code Links: https://github.com/XavierChitison/alien_Invasion_starter
-Date Updated: 2026-11-13
+Date Updated: 2026-11-29
 """
-import sys
 import pygame
 from Settings import Settings
 from asset_generator import generate_assets
 from ship import Ship
 from arsenal import ShipArsenal
+from alien_fleet import AlienFleet
 
 
 class AlienInvasion:
-    """Run Milestone 1 without later-milestone gameplay features."""
+    """Run Milestone 2 with an animated alien fleet."""
 
     def __init__(self):
-        """Initialize custom assets, player ship, bullets and optional sound."""
+        """Initialize graphics, sprites, and optional sound."""
         generate_assets()
         pygame.init()
         self.settings = Settings()
@@ -29,6 +29,7 @@ class AlienInvasion:
         self.running = True
         self.arsenal = ShipArsenal(self)
         self.ship = Ship(self, self.arsenal)
+        self.fleet = AlienFleet(self)
         self.laser_sound = None
         try:
             if not pygame.mixer.get_init():
@@ -39,19 +40,21 @@ class AlienInvasion:
             print("Audio unavailable; visual demo will continue.")
 
     def run_game(self):
-        """Update the ship and lasers until the player exits."""
+        """Advance the ship, lasers, and fleet until the player exits."""
         while self.running:
             self._check_events()
             self.ship.update()
             self.arsenal.update_arsenal()
+            self.fleet.update_fleet()
             self._updated_screen()
             self.clock.tick(self.settings.FPS)
         pygame.quit()
 
     def _updated_screen(self):
-        """Draw only the Milestone 1 custom assets and player projectiles."""
+        """Draw the neon backdrop, ship, fleet, and lasers."""
         self.screen.blit(self.bg, (0, 0))
         self.ship.draw()
+        self.fleet.draw()
         self.arsenal.draw()
         pygame.display.flip()
 

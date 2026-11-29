@@ -1,8 +1,8 @@
 """Program Name: Neon Defender Settings
 Author: Xavier Chitison
-Purpose: Configure original Track 2 Milestone 1 assets and gameplay.
+Purpose: Configure original Track 2 assets and gameplay.
 Starter Code Links: https://github.com/XavierChitison/alien_Invasion_starter
-Date Updated: 2026-11-13
+Date Updated: 2026-11-29
 """
 from pathlib import Path
 
@@ -28,10 +28,13 @@ class Settings:
         self.bullets_allowed = 5
         self.ship_speed = 5.0
         self.bullet_speed = 7.0
-        # Reserved for Milestones 2 and 3; not active in this milestone.
-        self.alien_file = root / "Assets" / "images" / "enemy_4.png"
-        self.alien_width = 40
-        self.alien_height = 40
+        self.alien_frames = tuple(
+            root / "Assets" / "images" / f"neon_alien_{index}.png"
+            for index in (1, 2)
+        )
+        self.alien_width = 44
+        self.alien_height = 38
+        self.alien_frame_ticks = 12
         self.ship_lives = 3
         self.fleet_speed = 1.0
         self.fleet_direction = 1
