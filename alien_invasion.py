@@ -51,8 +51,9 @@ class AlienInvasion:
         self.ship = Ship(self)
         self.bullets = pygame.sprite.Group()
 
-        # self.aliens = pygame.sprite.Group()
-        # self._create_fleet()
+        # Initialize the custom alien fleet.
+        self.aliens = pygame.sprite.Group()
+        self._create_fleet()
 
         # Milestone 1 runs immediately without a Play button.
         self.game_active = True
@@ -80,27 +81,17 @@ class AlienInvasion:
                 if bullet.rect.bottom <= 0:
                     self.bullets.remove(bullet)
 
-        # self._check_bullet_alien_collisions()  # Reserved for Milestone 2.
+        self._check_bullet_alien_collisions()
 
     def _check_bullet_alien_collisions(self):
-        """Respond to bullet-alien collisions."""
+        """Remove bullets and aliens when they collide."""
         collisions = pygame.sprite.groupcollide(
             self.bullets, self.aliens, True, True
         )
 
-        if collisions:
-            for aliens in collisions.values():
-                self.stats.score += self.settings.alien_points * len(aliens)
-            self.sb.prep_score()
-            self.sb.check_high_score()
-
         if not self.aliens:
             self.bullets.empty()
             self._create_fleet()
-            self.settings.increase_speed()
-            
-            self.stats.level += 1
-            self.sb.prep_level()
         
     def _update_aliens(self):
         """Check if the fleet is at an edge, then update positions."""
@@ -203,19 +194,20 @@ class AlienInvasion:
             self.laser_sound.play()
 
     def _create_fleet(self):
-        """Create the fleet of aliens."""
+        """Create a custom V-shaped fleet of aliens."""
         alien = Alien(self)
         alien_width, alien_height = alien.rect.size
 
-        current_x, current_y = alien_width, alien_height
+        center_x = self.settings.screen_width // 2
+        spacing_x = alien_width * 1.5
+        spacing_y = alien_height
 
-        while current_y < (self.settings.screen_height * 0.6):
-            while current_x < (self.settings.screen_width - 2 * alien_width):
-                self._create_alien(current_x, current_y)
-                current_x += 2 * alien_width
+        for position in range(-4, 5):
+            x = center_x + position * spacing_x
+            x -= alien_width // 2
+            y = alien_height + (4 - abs(position)) * spacing_y
 
-            current_x = alien_width
-            current_y += 2 * alien_height
+            self._create_alien(int(x), int(y))
 
     def _create_alien(self, x_position, y_position):
         """Create an alien and place it in the row."""
@@ -247,10 +239,8 @@ class AlienInvasion:
             bullet.draw_bullet()
 
         self.ship.blitme()
-        # Milestone 1: Hide features reserved for later milestones.
-        # self.aliens.draw(self.screen)
-        # self.sb.show_score()
-
+        # Draw the custom alien fleet.
+        self.aliens.draw(self.screen)
         # if not self.game_active:
         #     self.play_button.draw_button()
        
