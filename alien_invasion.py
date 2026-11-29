@@ -61,14 +61,14 @@ class AlienInvasion:
         # self.play_button = Button(self, "Play")
 
     def run_game(self):
-        """Run the Milestone 1 player movement and shooting demo."""
+        """Run the main game loop with player and alien movement."""
         while True:
             self._check_events()
 
             if self.game_active:
                 self.ship.update()
                 self._update_bullets()
-                # self._update_aliens()  # Reserved for Milestone 2.
+                self._update_aliens()
 
             self._update_screen()
             self.clock.tick(60)
@@ -94,14 +94,9 @@ class AlienInvasion:
             self._create_fleet()
         
     def _update_aliens(self):
-        """Check if the fleet is at an edge, then update positions."""
+        """Check fleet edges and update alien positions."""
         self._check_fleet_edges()
         self.aliens.update()
-
-        if pygame.sprite.spritecollideany(self.ship, self.aliens):
-            self._ship_hit()
-
-        self._check_aliens_bottom()
 
     def _ship_hit(self):
         """Respond to the ship being hit by an alien."""
