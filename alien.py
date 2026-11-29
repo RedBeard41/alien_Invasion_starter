@@ -1,3 +1,13 @@
+"""
+Program Name: Neon Space Shooter - Track 2
+Author: Colin Lee
+Purpose: Manage custom alien sprites, movement,and screen edge detection.
+Starter Code Links: https://github.com/clee0106/alien_Invasion_starter/pull/4
+Date Updated: November 29, 2026
+"""
+
+from pathlib import Path
+
 import pygame
 from pygame.sprite import Sprite
 
@@ -11,7 +21,8 @@ class Alien(Sprite):
         self.screen = ai_game.screen
         self.settings = ai_game.settings
 
-        self.image = pygame.image.load('Assets/images/enemy_4.png')
+        image_path = Path(__file__).resolve().parent / "Assets" / "images" / "enemy_4.png"
+        self.image = pygame.image.load(str(image_path))
         self.rect = self.image.get_rect()
 
         self.rect.x = self.rect.width

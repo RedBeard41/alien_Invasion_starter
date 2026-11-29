@@ -1,11 +1,11 @@
 """
 Program Name: Neon Space Shooter - Track 2
 Author: Colin Lee
-Purpose: Run the game, manage player controls, and display
-the custom spaceship, galaxy background, and laser effects.
-Starter Code Links: https://github.com/RedBeard41/alien_invasion_starter
+Purpose: Run the game, manage player controls, custom alien
+fleets, bullet collisions, and audiovisual explosion effects.
+Starter Code Links: https://github.com/clee0106/alien_Invasion_starter/pull/4
 Project Repository: https://github.com/clee0106/alien_Invasion_starter/tree/track_2_assets
-Date Updated: November 15, 2026
+Date Updated: November 29, 2026
 """
 import sys
 import pygame
@@ -101,7 +101,9 @@ class AlienInvasion:
         if collisions:
             for aliens in collisions.values():
                 for alien in aliens:
-                    explosion = Explosion(alien.rect.center)
+                    explosion = Explosion(
+                        (alien.rect.centerx, alien.rect.bottom)
+                    )
                     self.explosions.add(explosion)
                     self.explosion_sound.play()
 

@@ -1,4 +1,11 @@
-"""Animated explosion effects for Neon Space Shooter."""
+"""
+Program Name: Neon Space Shooter - Track 2
+Author: Colin Lee
+Purpose: Create animated explosion effects when aliens are destroyed by the player's lasers.
+Starter Code Links: Original custom module; no starter code used.
+Date Updated: November 29, 2026
+"""
+
 
 import pygame
 
