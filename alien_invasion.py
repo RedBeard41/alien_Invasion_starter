@@ -3,10 +3,15 @@ import pygame
 from settings import Settings
 from ship import Ship
 from arsenal import Arsenal
+from fleet import AlienFleet
+from game_stats import GameStats
 
 class AlienInvasion:
 
-    def __init__(self)->None:
+    """Run and manage the Alien Invasion game."""
+
+    def __init__(self) -> None:
+        """Initialize the game, settings, and game assets."""
         pygame.init()
         self.settings = Settings()
         self.settings.initialize_dynamic_settings()
@@ -34,6 +39,8 @@ class AlienInvasion:
             )    
 
         
+        self.game_stats = GameStats(self)
+        self.game_stats.game_over = False
         self.running = True
         self.clock = pygame.time.Clock()
 
@@ -46,47 +53,63 @@ class AlienInvasion:
         
 
         self.ship = Ship(self, Arsenal(self))
+        self.fleet = AlienFleet(self)
+        # self.game_stats = GameStats(self)  # Already initialized above, no need to reinitialize here
     
 
-    def run_game(self)->None:
+    def run_game(self) -> None:
+    
         while self.running:
             self._check_events()
-            self.ship.update()
+
+            if not self.game_stats.game_over:
+                self.ship.update()
+                self.fleet.update_fleet()
+                self.check_collisions()
+
             self._update_screen()
             self.clock.tick(self.settings.fps)
 
-
     def check_collisions(self):
         if self.ship.check_collision(self.fleet.fleet):
-            self.reset_level()
+            self.impact_sound.play()
+            self.check_game_status()
+            return
 
 
 
         if self.fleet.check_bottom():
-            self.reset_level()
+            self.impact_sound.play()
+            self.check_game_status()
+            return
 
-        collisions = self.fleet.check_collisons(self.ship.arsenal.arsenal)
+        collisions = self.fleet.check_collisions(self.ship.arsenal.arsenal)
         if collisions:
             self.impact_sound.play()
             self.impact_sound.fadeout(500)
             self.game_stats.update(collisions)
-            self.HUD.update_scores()
+
+                
 
         if self.fleet.check_destroyed():
             self.reset_level()
             self.settings.increase_difficulty()
             self.game_stats.update_level()
-            self.HUD.update_level()
+                
          
           
 
 
     def check_game_status(self):
-        if self.game_stats.ship_limit > 0:
-            self.game_stats.ship_limit -= 1
+    
+        self.game_stats.ships_left -= 1
+
+        if self.game_stats.ships_left > 0:
             self.reset_level()
+            self.ship.center_ship()
         else:
-            self.game_active = False
+            self.game_stats.game_over = True
+            print("Game Over!")
 
 
 
@@ -101,10 +124,10 @@ class AlienInvasion:
     def restart_game(self):
         self.settings.initialize_dynamic_settings()
         self.game_stats.reset_stats()
-        self.HUD.update_scores()
         self.reset_level()
         self.ship.center_ship()
-        self.game_active = True
+        self.game_stats.game_over = False
+        
         pygame.mouse.set_visible(False)
         
 
@@ -113,6 +136,7 @@ class AlienInvasion:
     def _update_screen(self):
         self.screen.blit(self.bg_image, (0, 0))
         self.ship.draw()
+        self.fleet.draw()
         pygame.display.flip()
 
     def _check_events(self):

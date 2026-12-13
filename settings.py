@@ -2,6 +2,8 @@ import pathlib
 from pathlib import Path
 
 class Settings:
+    """Store the game's settings and difficulty values."""
+
     def __init__(self):
         self.name = "Alien Invasion"
         self.screen_width = 1200
@@ -45,8 +47,8 @@ class Settings:
         self.bullet_speed = 7
         self.bullet_amount = 10
 
-        self.fleet_speed = 2
-        self.fleet_drop_speed = 40
+        self.fleet_speed = 1.5
+        self.fleet_drop_speed = 30
         self.alien_points = 50
 
     def increase_difficulty(self) -> None:

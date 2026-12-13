@@ -1,10 +1,10 @@
 import pygame
-import settings
 from bullet import Bullet
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from alien_invasion import AlienInvasion
+
 
 class Arsenal:
     def __init__(self, game: "AlienInvasion"):
@@ -26,7 +26,6 @@ class Arsenal:
             bullet.draw_bullet()
 
     def fire_bullet(self):
-
         if len(self.arsenal) + 2 <= self.settings.bullet_amount:
             left_bullet = Bullet(self.game)
             right_bullet = Bullet(self.game)
@@ -37,6 +36,6 @@ class Arsenal:
             right_bullet.rect.centerx = self.game.ship.rect.centerx + offset
 
             self.arsenal.add(left_bullet, right_bullet)
-        return True
+            return True
 
         return False

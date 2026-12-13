@@ -8,12 +8,12 @@ if TYPE_CHECKING:
 
 class Ship:
     
-
+    """Represent the player's spaceship."""
     def __init__(self, game: "AlienInvasion", arsenal: 'Arsenal'):
         self.game = game
         self.settings = game.settings
         self.screen = game.screen
-        self.boundries = self.screen.get_rect()
+        self.boundaries = self.screen.get_rect()
         
         self.image = pygame.image.load(self.settings.ship_file)
         self.image = pygame.transform.scale(self.image,
@@ -27,7 +27,7 @@ class Ship:
         self.arsenal = arsenal
 
     def center_ship(self):
-        self.rect.midbottom = self.boundries.midbottom
+        self.rect.midbottom = self.boundaries.midbottom
         self.x = float(self.rect.x)
 
     def update(self):
@@ -36,9 +36,9 @@ class Ship:
 
     def _update_ship_movement(self):
         temp_speed = self.settings.ship_speed
-        if self.moving_right and self.rect.right < self.boundries.right:
+        if self.moving_right and self.rect.right < self.boundaries.right:
             self.x += temp_speed
-        if self.moving_left and self.rect.left > self.boundries.left:
+        if self.moving_left and self.rect.left > self.boundaries.left:
             self.x -= temp_speed
         self.rect.x = self.x
 
