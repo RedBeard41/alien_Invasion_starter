@@ -1,8 +1,11 @@
-"""Program Name: Neon Defender Ship
+"""
+Program Name: Neon Defender - Track 2
 Author: Xavier Chitison
 Purpose: Draw and move the original neon ship.
-Starter Code Links: https://github.com/XavierChitison/alien_Invasion_starter
-Date Updated: 2026-11-29
+Starter Code Links:
+    https://github.com/RedBeard41/alien_Invasion_starter
+    https://github.com/XavierChitison/alien_Invasion_starter
+Date Updated: 2026-12-15
 """
 import pygame
 
@@ -11,12 +14,12 @@ class Ship(pygame.sprite.Sprite):
     """Represent the player ship."""
 
     def __init__(self, game, arsenal):
-        """Load custom ship art and position it along the screen bottom."""
+        """Load the game's ship art and keep the arsenal used to fire lasers."""
         super().__init__()
         self.settings = game.settings
         self.screen = game.screen
         self.arsenal = arsenal
-        self.boundaries = self.screen.get_rect()
+        self.boundaries = game.arena
         self.image = pygame.image.load(str(self.settings.ship_file)).convert_alpha()
         self.image = pygame.transform.smoothscale(
             self.image, (self.settings.ship_width, self.settings.ship_height))
@@ -44,9 +47,9 @@ class Ship(pygame.sprite.Sprite):
         self.screen.blit(self.image, self.rect)
 
     def fire(self):
-        """Ask the arsenal to create a new laser."""
+        """Return whether the arsenal successfully created a laser."""
         return self.arsenal.fire_bullet()
 
     def check_collisions(self, other_group):
-        """Return whether an alien overlaps the ship."""
+        """Return whether any sprite in the given group overlaps the ship."""
         return pygame.sprite.spritecollideany(self, other_group) is not None

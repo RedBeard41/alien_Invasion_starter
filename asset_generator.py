@@ -1,8 +1,11 @@
-"""Program Name: Neon Defender Asset Generator
+"""
+Program Name: Neon Defender - Track 2
 Author: Xavier Chitison
 Purpose: Generate original Track 2 ship, backdrop, laser and sound assets.
-Starter Code Links: https://github.com/XavierChitison/alien_Invasion_starter
-Date Updated: 2026-11-13
+Starter Code Links:
+    https://github.com/RedBeard41/alien_Invasion_starter
+    https://github.com/XavierChitison/alien_Invasion_starter
+Date Updated: 2026-12-15
 """
 from pathlib import Path
 from array import array

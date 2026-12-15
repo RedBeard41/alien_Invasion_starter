@@ -1,8 +1,11 @@
-"""Program Name: Neon Defender Milestone 2 Asset Generator
+"""
+Program Name: Neon Defender - Track 2
 Author: Xavier Chitison
 Purpose: Draw neon alien frames and synthesize the alien explosion.
-Starter Code Links: https://github.com/XavierChitison/alien_Invasion_starter
-Date Updated: 2026-11-29
+Starter Code Links:
+    https://github.com/RedBeard41/alien_Invasion_starter
+    https://github.com/XavierChitison/alien_Invasion_starter
+Date Updated: 2026-12-15
 """
 from array import array
 import math

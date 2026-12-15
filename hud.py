@@ -1,39 +1,59 @@
-"""Program Name: Neon Defender Tutorial HUD
+"""
+Program Name: Neon Defender - Track 2
 Author: Xavier Chitison
-Purpose: Provide the dormant tutorial scoreboard and lives display.
-Starter Code Links: https://github.com/XavierChitison/alien_Invasion_starter
-Date Updated: 2026-11-29
+Purpose: Display live score, high score, level, and custom ship life icons.
+Starter Code Links:
+    https://github.com/RedBeard41/alien_Invasion_starter
+    https://github.com/XavierChitison/alien_Invasion_starter
+Date Updated: 2026-12-15
 """
 import pygame
 
+from button import CYAN, INK, MAGENTA, MUTED, PANEL, VIOLET, WHITE, ui_font
+
 
 class HUD:
-    """Display tutorial scores, level, and remaining lives."""
+    """Render four evenly spaced readouts above the playfield."""
 
     def __init__(self, game):
-        """Prepare the tutorial fonts and ship icon."""
+        """Build cached display panels and scale the player ship once for lives."""
         self.screen = game.screen
         self.stats = game.stats
         self.settings = game.settings
-        self.label_font = pygame.font.Font(self.settings.font_name, 24)
-        self.value_font = pygame.font.Font(self.settings.font_name, 36)
-        self.ship_icon = pygame.transform.smoothscale(game.ship.image, (36, 36))
+        self.value_font = ui_font(33, bold=True)
+        self.ship_icon = pygame.transform.smoothscale(game.ship.image, (34, 34))
+        self.empty_icon = self.ship_icon.copy()
+        self.empty_icon.set_alpha(52)
 
-    def draw(self):
-        """Render the current statistics and remaining life icons."""
         width = self.screen.get_width()
         height = self.settings.hud_height
-        pygame.draw.rect(self.screen, (12, 20, 35), (0, 0, width, height))
-        pygame.draw.line(self.screen, (70, 160, 200),
-                         (0, height - 1), (width, height - 1), 2)
-        columns = ((20, 'CURRENT SCORE', f'{self.stats.score:,}'),
-                   (width // 3, 'MAX / HIGH SCORE', f'{self.stats.high_score:,}'),
-                   (width * 2 // 3, 'LEVEL', str(self.stats.level)))
-        for x, label, value in columns:
-            self.screen.blit(self.label_font.render(label, True, (155, 190, 210)), (x, 12))
-            self.screen.blit(self.value_font.render(value, True, (255, 255, 255)), (x, 40))
-        lives_x = width - max(160, self.stats.ship_limit * 40 + 20)
-        self.screen.blit(self.label_font.render('LIVES', True, (155, 190, 210)),
-                         (lives_x, 12))
-        for life in range(self.stats.lives_remaining):
-            self.screen.blit(self.ship_icon, (lives_x + life * 40, 36))
+        self.backplate = pygame.Surface((width, height))
+        self.backplate.fill(INK)
+        pygame.draw.line(self.backplate, (39, 62, 98), (0, height - 1), (width, height - 1))
+        gap = 12
+        panel_width = (width - gap * 5) // 4
+        self.cards = []
+        label_font = ui_font(14, bold=True)
+        labels = ("SCORE", "HIGH SCORE", "LEVEL", "LIVES")
+        for index, (label, accent) in enumerate(zip(labels, (CYAN, VIOLET, CYAN, MAGENTA))):
+            card = pygame.Rect(gap + index * (panel_width + gap), 10, panel_width, height - 22)
+            self.cards.append(card)
+            pygame.draw.rect(self.backplate, PANEL, card, border_radius=8)
+            pygame.draw.rect(self.backplate, (52, 72, 109), card, width=1, border_radius=8)
+            pygame.draw.line(self.backplate, accent,
+                             (card.left + 12, card.top), (card.left + 54, card.top), 2)
+            self.backplate.blit(label_font.render(label, True, MUTED),
+                                (card.left + 15, card.top + 12))
+
+    def draw(self):
+        """Paint the dashboard from the current GameStats values."""
+        self.screen.blit(self.backplate, (0, 0))
+        values = (f"{self.stats.score:,}", f"{self.stats.high_score:,}", f"{self.stats.level:02}")
+        for card, value in zip(self.cards, values):
+            self.screen.blit(self.value_font.render(value, True, WHITE),
+                             (card.left + 15, card.top + 34))
+
+        lives_card = self.cards[3]
+        for index in range(self.stats.ship_limit):
+            icon = self.ship_icon if index < self.stats.lives_remaining else self.empty_icon
+            self.screen.blit(icon, (lives_card.left + 15 + index * 42, lives_card.top + 34))

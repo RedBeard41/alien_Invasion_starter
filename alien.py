@@ -1,8 +1,11 @@
-"""Program Name: Neon Defender Alien
+"""
+Program Name: Neon Defender - Track 2
 Author: Xavier Chitison
 Purpose: Move and animate an original neon alien.
-Starter Code Links: https://github.com/XavierChitison/alien_Invasion_starter
-Date Updated: 2026-11-29
+Starter Code Links:
+    https://github.com/RedBeard41/alien_Invasion_starter
+    https://github.com/XavierChitison/alien_Invasion_starter
+Date Updated: 2026-12-15
 """
 import pygame
 
@@ -11,7 +14,7 @@ class Alien(pygame.sprite.Sprite):
     """Represent an alien that shares the fleet's animation and direction."""
 
     def __init__(self, fleet, x, y):
-        """Position the alien at the supplied top-left coordinates."""
+        """Use the fleet's first sprite frame and position its top-left at x and y."""
         super().__init__()
         self.fleet = fleet
         self.image = fleet.frames[0]
@@ -29,5 +32,5 @@ class Alien(pygame.sprite.Sprite):
         step = self.fleet.settings.fleet_speed * self.fleet.fleet_direction
         next_left = self.x + step
         if step > 0:
-            return next_left + self.rect.width >= self.fleet.screen.get_width()
-        return next_left <= 0
+            return next_left + self.rect.width >= self.fleet.arena.right
+        return next_left <= self.fleet.arena.left

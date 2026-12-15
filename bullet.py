@@ -1,8 +1,11 @@
-"""Program Name: Neon Defender Laser
+"""
+Program Name: Neon Defender - Track 2
 Author: Xavier Chitison
 Purpose: Display and animate original custom laser artwork.
-Starter Code Links: https://github.com/XavierChitison/alien_Invasion_starter
-Date Updated: 2026-11-13
+Starter Code Links:
+    https://github.com/RedBeard41/alien_Invasion_starter
+    https://github.com/XavierChitison/alien_Invasion_starter
+Date Updated: 2026-12-15
 """
 import pygame
 from pygame.sprite import Sprite
@@ -12,13 +15,11 @@ class Bullet(Sprite):
     """Represent a moving neon laser projectile."""
 
     def __init__(self, game):
-        """Create a laser at the ship's nose."""
+        """Create a projectile using the shared laser art at the game's ship nose."""
         super().__init__()
         self.settings = game.settings
         self.screen = game.screen
-        self.image = pygame.image.load(str(self.settings.bullet_file)).convert_alpha()
-        self.image = pygame.transform.smoothscale(
-            self.image, (self.settings.bullet_width, self.settings.bullet_height))
+        self.image = game.arsenal.image
         self.rect = self.image.get_rect()
         self.rect.midbottom = game.ship.rect.midtop
         self.y = float(self.rect.y)
