@@ -104,17 +104,17 @@ The [final demo guide](FINAL_DEMO_GUIDE.md) has a timed walkthrough and recordin
 
 ### Final_Project_Demo
 
-[Watch the final recorded presentation](https://youtu.be/wBTxG1pAxsY).
+[Watch the final recorded presentation](https://youtu.be/M-JKOfRO1pM).
 
 [View the Python capstone slideshow](https://htmlpreview.github.io/?https://github.com/XavierChitison/alien_Invasion_starter/blob/track_2_assets/docs/capstone-slides.html).
 
 ## Final Python Capstone Presentation
 
-This is the **Track 2 — Custom Game Assets** capstone for **Neon Defender**. The recording includes approximately two minutes of gameplay and three minutes of architectural postmortem.
+This is the **Track 2 — Custom Game Assets** capstone for **Neon Defender**. The capstone presentation covers gameplay and an architectural postmortem, with a five-minute target set by the instructor.
 
 - **[View the capstone slideshow](https://htmlpreview.github.io/?https://github.com/XavierChitison/alien_Invasion_starter/blob/track_2_assets/docs/capstone-slides.html)** — interactive HTML presentation; use Next/Previous or the arrow keys.
 - **[Slideshow source (GitHub)](docs/capstone-slides.html)** — fallback if the HTML preview service is unavailable.
-- **[Final presentation video (YouTube)](https://youtu.be/wBTxG1pAxsY)** — recording supplied for submission.
+- **[Final presentation video (YouTube)](https://youtu.be/M-JKOfRO1pM)** — final presentation video provided by the project author.
 - **[Track 2 branch](https://github.com/XavierChitison/alien_Invasion_starter/tree/track_2_assets)** — submit this branch URL to Blackboard.
 
 **Important:** Verify both the slideshow and YouTube links in an incognito/private browser window before submission. The slideshow is committed to this branch, so it is viewable without a Google account. The recording's YouTube privacy settings must allow access by link.
