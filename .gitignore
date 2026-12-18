@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+.venv-*/
+*.tmp
+
+# Local scores are seeded from the historical, tracked high_score.json.
+.neon_defender/
+Thumbs.db
