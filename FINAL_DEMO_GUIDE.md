@@ -1,4 +1,43 @@
-# Neon Defender final demo guide
+# Neon Defender — Final Python Capstone Presentation
+
+**Project:** Neon Defender · Track 2 — Custom Game Assets · Xavier Chitison
+
+## Final submission links
+
+- **[Watch the recorded final presentation](https://youtu.be/M-JKOfRO1pM)**
+- **[View the interactive capstone slide deck](https://htmlpreview.github.io/?https://github.com/XavierChitison/alien_Invasion_starter/blob/track_2_assets/docs/capstone-slides.html)**
+- **[Open the source slides](docs/capstone-slides.html)**
+- **[Track 2 GitHub branch to submit in Blackboard](https://github.com/XavierChitison/alien_Invasion_starter/tree/track_2_assets)**
+
+The author supplied the new video URL. **A working signed-out video link, audio quality, and recording duration must be verified manually.**
+
+## Required five-minute capstone format
+
+| Time | Segment | What the presentation should cover |
+| --- | --- | --- |
+| 0:00–0:15 | Slide 1 — Introduction | Name, game title, custom assets track, development studio. |
+| 0:15–2:00 | Slide 2 — Live gameplay | Main menu, Play, controls, custom neon assets, scoring, waves, stable game loop. |
+| 2:00–2:52 | Slide 3 — What went right | `Ship` and `Alien` inherit from `pygame.sprite.Sprite`; separate `AlienFleet`, `GameAudio`, and `Interface`. |
+| 2:52–3:46 | Slide 4 — What to improve | `AlienInvasion` has many responsibilities; separate input/collision logic. Separate high-score JSON persistence from `GameStats`. |
+| 3:46–4:30 | Slide 5 — Risk and changes | New assets and audio introduce compatibility risk; explain milestone commits, tests, and documentation. |
+| 4:30–5:00 | Slide 6 — Advice | Keep classes focused; use small commits and regression tests. |
+| Appendix only | Slide 7 — Submission | Do not narrate as part of five-minute delivery. |
+
+The professor requires **a slideshow for the architectural postmortem**, **approximately 2 minutes of gameplay**, and **approximately 3 minutes of code/design analysis**. The permitted time range is 3–7 minutes, but aim for five minutes.
+
+## Final submission verification
+
+1. Open both the video and slides in an incognito/private browser window. Ensure the video is **Unlisted** or **Public**, not Private.
+2. Play the video and confirm narration is clearly audible, game footage runs, and the postmortem slides appear.
+3. Confirm the recorded video includes two design successes, two structural improvements, one technical risk/workflow reflection, and two pieces of advice.
+4. Confirm [README.md](README.md) includes both live links.
+5. Submit only the **Track 2 branch URL** to Blackboard.
+
+---
+
+## Archived earlier gameplay-only walkthrough (not the capstone format)
+
+The material below was written for an earlier near-five-minute **gameplay walkthrough**. Its times are **not** the required two-part final capstone format above. Keep it only as a recording and game feature reference.
 
 The final video should run about **4 minutes 55 seconds**, with room to hear the sound effects and music. Rehearse the narration once and keep the exported video under five minutes. No earlier instructor feedback was available in the materials reviewed. Describe the fixes you can show in the game and history.
 
